@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Nested Callback </title>
+</head>
+<body>
+  <h1> Nested Callback </h1>
+  <script>
+    function fetchData(callback) {
+    setTimeout(() => {
+        const data = { id: 1, name: "Malak" };
+        callback(data);
+    }, 1000);
+}
+
+    function processData(data, callback) {
+    setTimeout(() => {
+        const processed = `${data.name.toUpperCase()} - processed`;
+        callback(processed);
+    }, 1000);
+}
+
+    // Nested callbacks
+    fetchData(function (data) {
+    processData(data, function (result) {
+        console.log("Final Result:", result);
+    });
+});
+</script>
+</body>
+</html>

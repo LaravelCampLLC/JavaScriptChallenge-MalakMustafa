@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Handle Multiple Callbacks </title>
+</head>
+<body>
+  <h1> Handle Multiple Callbacks </h1>
+  <script>
+    function executeCallbacksSequentially(callbacks) {
+    function runNext(index) {
+        if (index < callbacks.length) {
+            callbacks[index](() => runNext(index + 1));
+        }
+    }
+    runNext(0);
+}
+
+// Example callbacks
+let cb1 = (next) => {
+    console.log("Callback 1 executed");
+    next();
+};
+let cb2 = (next) => {
+    console.log("Callback 2 executed");
+    next();
+};
+let cb3 = (next) => {
+    console.log("Callback 3 executed");
+    next();
+};
+let cb4 = (next) => {
+    console.log("Callback 4 executed");
+    next();
+};
+
+executeCallbacksSequentially([cb1, cb2, cb3, cb4]);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Convert Callback-based Function to Async/Await </title>
+</head>
+<body>
+  <h1> Convert Callback-based Function to Async/Await </h1>
+  <script>
+    function getDataAsync() {
+        return new Promise(resolve => {
+            setTimeout(() => {
+                resolve("Data received");
+            }, 1000);
+        });
+    }
+
+    async function fetchData() {
+        const result = await getDataAsync();
+            console.log(result);
+    }
+
+    fetchData();
+
+</script>
+</body>
+</html>

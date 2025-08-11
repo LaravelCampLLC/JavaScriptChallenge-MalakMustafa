@@ -1,0 +1,36 @@
+<html lang="en">
+    <head>
+        <title> Using XMLHttpRequest for JSON API </title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1> Using XMLHttpRequest for JSON API </h1>
+        <script>
+
+            function xmlForJson (URL){
+                const request = new XMLHttpRequest();
+
+                request.open('GET', URL, true);  
+
+                request.onreadystatechange = function() {
+                if (request.readyState === 4) { 
+                    if (request.status >= 200 && request.status < 300) { 
+                        try {
+                            const data = JSON.parse(request.responseText); 
+                            console.log(data);                         
+                        } catch (e) {
+                        console.error('Error parsing JSON:', e);
+                        }
+                    } else {
+                        console.error('Request failed with status:', request.status);
+                        }
+                    }
+                };
+
+                request.send(); 
+            }
+
+            xmlForJson("https://jsonplaceholder.typicode.com/users");
+        </script>
+    </body>
+</html>

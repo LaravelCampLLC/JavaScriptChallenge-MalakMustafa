@@ -1,0 +1,20 @@
+<html lang="en">
+    <head>
+        <title> Parse JSON and Modify Data </title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1> Parse JSON and Modify Data </h1>
+        <script>
+            const product = `{
+                "name": "Milk",
+                "price": 25
+            }`
+
+            const obj = JSON.parse(product);
+            obj.price = 20;
+            console.log(obj.name);
+            console.log(obj.price);
+        </script>
+    </body>
+</html>

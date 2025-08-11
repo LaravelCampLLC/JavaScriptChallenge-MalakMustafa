@@ -1,0 +1,33 @@
+<html lang="en">
+    <head>
+        <title> JSON Validation </title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1> JSON Validation </h1>
+        <script>
+            const valid = `{
+                "name": "Ali",
+                "age": 25
+            }`
+
+            const inValid = `{
+                "name": "Ali",
+                age: 25
+            }`
+
+            function validJSON (json){
+                try {
+                    JSON.parse(json);
+                    return true;
+                }
+                catch(error){
+                    return false;
+                }
+            }
+
+            console.log("Is the first json valid? "+validJSON(valid));
+            console.log("Is the second json valid? "+validJSON(inValid));
+        </script>
+    </body>
+</html>

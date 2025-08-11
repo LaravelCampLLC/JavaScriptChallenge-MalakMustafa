@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Promise With Finally() </title>
+</head>
+<body>
+
+  <h1> Promise With Finally() </h1>
+
+  <script>
+    const myPromise = new Promise((resolve, reject) => {
+        setTimeout(() => {
+                resolve("Resolved Successfully");
+        }, 1000);
+    });
+
+    myPromise
+        .then(message => {
+            console.log(message);
+        })
+        .catch(error => {
+            console.error(error);
+        })
+        .finally(() =>{
+            console.log("Promise has been settled (either resolved or rejected).");
+        })
+</script>
+</body>
+</html>

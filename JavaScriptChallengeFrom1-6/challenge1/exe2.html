@@ -1,0 +1,52 @@
+<html lang="en">
+    <head>
+        <title> Exersies2 </title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1> Exersies2 </h1>
+        <script>
+            // create function that take users and id(number) ,
+// to get the user by the sent id,
+// if id not found handle this situation
+
+let users = [
+  {
+    id: 1,
+    username: 'ahmed',
+    age: 26
+  },
+  {
+    id: 2,
+    username: 'amr',
+    age: 28
+  },
+  {
+    id: 3,
+    username: 'Walid',
+    age: 23
+  },
+  {
+    id: 4,
+    username: 'kareem',
+    age: 30
+  }
+]
+
+function checkUser (user, id){
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].id === id) {
+            return users[i]; 
+        }
+    }
+    console.log(`User with ID ${id} not found.`);
+    return null;
+}
+
+console.log(checkUser(users, 1));
+console.log(checkUser(users, 3));
+console.log(checkUser(users, 8));
+
+        </script>
+    </body>
+</html>

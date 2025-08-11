@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Abstraction in OOP </title>
+</head>
+<body>
+  <h1> Abstraction in OOP </h1>
+  <script>
+class Shape {
+  constructor() {
+    if (this.constructor === Shape) {
+      throw new Error("Cannot instantiate abstract class Shape directly.");
+    }
+  }
+
+  area() {
+    throw new Error("Method 'area()' must be implemented.");
+  }
+}
+
+
+class Circle extends Shape {
+  constructor(radius) {
+    super();
+    this.radius = radius;
+  }
+
+  area() {
+    return Math.PI * this.radius * this.radius;
+  }
+}
+
+class Rectangle extends Shape {
+  constructor(width, height) {
+    super();
+    this.width = width;
+    this.height = height;
+  }
+
+  area() {
+    return this.width * this.height;
+  }
+}
+
+
+const myCircle = new Circle(5);
+console.log("Circle area:", myCircle.area()); 
+
+const myRect = new Rectangle(4, 6);
+console.log("Rectangle area:", myRect.area()); 
+</script>
+</body>
+</html>

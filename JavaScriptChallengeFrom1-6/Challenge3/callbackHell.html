@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Callback Hell </title>
+</head>
+<body>
+  <h1> Callback Hell </h1>
+  <script>
+    async function func1 (callback) {
+    setTimeout(() => {
+        console.log("First function");
+        callback();
+    }, 1000);
+}
+
+   async function func2 (callback) {
+    setTimeout(() => {
+        console.log("Second function");
+        callback();
+    }, 1000);
+}
+
+    async function func3 (callback) {
+    setTimeout(() => {
+        console.log("Third function");
+        callback();
+    }, 1000);
+}
+
+    // Callback hell example
+    func1(function () {
+        func2(function () {
+            func3(function () {
+            console.log("All functions completed using callback hell");
+        });
+    });
+});
+
+</script>
+</body>
+</html>

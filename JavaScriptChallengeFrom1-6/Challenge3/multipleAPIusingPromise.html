@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Promise.all() to Fetch Multiple APIs </title>
+</head>
+<body>
+
+  <h1> Promise.all() to Fetch Multiple APIs </h1>
+
+  <script>
+    const url1 = 'https://jsonplaceholder.typicode.com/users';
+    const url2 = 'https://jsonplaceholder.typicode.com/posts';
+
+    Promise.all([
+        fetch(url1).then(res => res.json()),
+        fetch(url2).then(res => res.json())
+    ])
+    .then(([users, posts]) => {
+        console.log("Users Data:", users);
+        console.log("Posts Data:", posts);
+    })
+   .catch(error => {
+        console.error("One of the requests failed:", error);
+    });
+</script>
+</body>
+</html>

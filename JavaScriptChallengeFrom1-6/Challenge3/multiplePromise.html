@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Chain Multiple Promises </title>
+</head>
+<body>
+
+  <h1> Chain Multiple Promises </h1>
+
+  <script>
+    const promise1 = new Promise((resolve) => {
+        setTimeout(() => {
+            resolve("First promise resolved!");
+        }, 1000);
+    });
+
+    const promise2 = new Promise((resolve) => {
+        setTimeout(() => {
+            resolve("Second promise resolved!");
+        }, 2000);
+    });
+
+
+    promise1
+        .then(result1 => {
+            console.log(result1); 
+            return promise2;
+        })
+        .then(result2 => {
+            console.log(result2); 
+        })
+        .catch(error => {
+            console.error("Error:", error);
+        });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<html lang="en">
+    <head>
+        <title>  Convert Nested Object to JSON </title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1> Convert Nested Object to JSON </h1>
+        <script>
+            const obj = {
+                firstName: "Ali",
+                lastName: "Mohammad",
+                age: 25,
+                contact: {
+                    phoneNum: "0589634",
+                    email: "ali@gamil.com"
+                },
+                address: {
+                    country: "Palestine",
+                    city: "Ramallah"
+                }
+            }
+
+            const info = JSON.stringify(obj);
+            console.log(info);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,32 @@
+<html lang="en">
+    <head>
+        <title> Create JSON Object from Form Data </title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1> Create JSON Object from Form Data </h1>
+        <form onsubmit="return false;">
+            <input type="text" id="name" placeholder="Name" style="margin: 5px;" size="30"> <br>
+            <input type="email" id="email" placeholder="Email" style="margin: 5px;"><br>
+            <textarea style="margin: 5px;" id="msg" placeholder="Message"></textarea><br>
+            <button type="button" id="btn" onclick="handelClick()"> Click </button>
+        </form>
+
+        <script>
+            
+            function handelClick() {
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const msg = document.getElementById('msg').value;
+
+                const data = {
+                    name: name,
+                    email: email,
+                    message: msg
+                };
+
+                console.log(JSON.stringify(data));
+            }
+        </script>
+    </body>
+</html>

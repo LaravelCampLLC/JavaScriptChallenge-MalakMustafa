@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>  Using Callbacks with setTimeout </title>
+</head>
+<body>
+  <h1>  Using Callbacks with setTimeout </h1>
+  <script>
+    function delayedOperation(callback) {
+    console.log("Operation started...");
+    setTimeout(() => {
+        console.log("Operation finished after 2 seconds");
+        callback();
+    }, 2000);
+}
+
+    delayedOperation(function () {
+    console.log("Callback executed after delay");
+});
+
+  </script>
+</body>
+</html>

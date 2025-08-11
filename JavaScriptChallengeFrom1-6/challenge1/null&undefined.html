@@ -1,0 +1,19 @@
+<html lang="en">
+    <head>
+        <title> Handling null and undefined </title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1> Handling null and undefined </h1>
+        <script>
+            var x;
+            var y = null;
+            function check (x){
+                return (x === null && "The variable is null") || (x === undefined && "The variable is undefined");
+            }
+
+            console.log(check(x));
+            console.log(check(y));
+        </script>
+    </body>
+</html>

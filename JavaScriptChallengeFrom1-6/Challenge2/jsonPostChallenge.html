@@ -1,0 +1,45 @@
+<html lang="en">
+    <head>
+        <title> Send JSON Data via Fetch POST Request </title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1> Send JSON Data via Fetch POST Request </h1>
+        <form onsubmit="return false;">
+            <input type="text" id="name" placeholder="Name" style="margin: 5px;" size="30"> <br>
+            <input type="email" id="email" placeholder="Email" style="margin: 5px;"><br>
+            <textarea style="margin: 5px;" id="msg" placeholder="Message"></textarea><br>
+            <button type="button" id="btn" onclick="makePOSTRequestToSendData()"> Click </button>
+        </form>
+        <script>
+            async function makePOSTRequestToSendData () {
+            const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const msg = document.getElementById('msg').value;
+
+                const data = {
+                    name: name,
+                    email: email,
+                    message: msg
+                };
+            try {
+                const request = await fetch('https://jsonplaceholder.typicode.com/posts', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                body: JSON.stringify(data)
+                })
+
+            const response = await request.json();
+            console.log(response)
+            } catch (error) {
+                console.log(`SOMETHING GOES WRONG ${error.message}`)
+            }
+        }
+
+        makePOSTRequestToSendData();
+            
+        </script>
+    </body>
+</html>

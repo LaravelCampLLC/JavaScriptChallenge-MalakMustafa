@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Asynchronous Data Fetching with Callback</title>
+</head>
+<body>
+
+  <h1> Asynchronous Data Fetching with Callback </h1>
+
+  <script>
+    function fetchData(callback) {
+      const request = new XMLHttpRequest();
+
+      request.open('GET', 'https://jsonplaceholder.typicode.com/users', true);
+
+      request.onreadystatechange = function () {
+        if (request.readyState === 4) {
+          if (request.status === 200) {
+            try {
+              const data = JSON.parse(request.responseText);
+              if (typeof callback === 'function') {
+                callback(null, data); 
+              }
+            } catch (err) {
+              callback(err, null); 
+            }
+          } else {
+            callback(new Error("Request failed with status " + request.status), null);
+          }
+        }
+      };
+
+      request.send();
+    }
+
+    function handleResponse(error, data) {
+      if (error) {
+        console.error("Error:", error);
+      } else {
+        console.log("Fetched user data:");
+        data.forEach(user => {
+          console.log(`${user.name} - ${user.email}`);
+        });
+      }
+    }
+
+    fetchData(handleResponse);
+  </script>
+
+</body>
+</html>

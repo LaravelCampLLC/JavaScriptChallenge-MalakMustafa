@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Handling Asynchronous Data with Promises </title>
+</head>
+<body>
+
+  <h1> Handling Asynchronous Data with Promises </h1>
+
+  <script>
+    function fetchData() {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          const data = {
+            name: "Ali Mohammad",
+            email: "ali@example.com",
+            age: 25
+          };
+
+          resolve(data);
+        }, 3000); 
+      });
+    }
+
+      console.log("Fetching user data...");
+
+      fetchData()
+        .then(data => {
+          console.log("User data received:");
+          console.log(data);
+        })
+        .catch(error => {
+          console.error("Error:", error);
+        });
+  </script>
+</body>
+</html>

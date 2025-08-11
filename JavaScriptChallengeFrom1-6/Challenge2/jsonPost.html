@@ -1,0 +1,35 @@
+<html lang="en">
+    <head>
+        <title> Send JSON Data via Fetch POST Request </title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1> Send JSON Data via Fetch POST Request </h1>
+        <script>
+            async function makePOSTRequestToSendData () {
+            const data = {
+                name: 'Ahmed',
+                email: 'a.sadek@gmail.com'
+            }
+
+            try {
+                const request = await fetch('https://jsonplaceholder.typicode.com/posts', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                body: JSON.stringify(data)
+                })
+
+            const response = await request.json();
+            console.log(response)
+            } catch (error) {
+                console.log(`SOMETHING GOES WRONG ${error.message}`)
+            }
+        }
+
+        makePOSTRequestToSendData();
+            
+        </script>
+    </body>
+</html>

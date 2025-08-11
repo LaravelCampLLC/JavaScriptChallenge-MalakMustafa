@@ -1,0 +1,18 @@
+<html lang="en">
+    <head>
+        <title> Sum of Numbers in Array </title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1> Sum of Numbers in Array </h1>
+        <script>
+            const array = [1, 25, 20, -3];
+            
+            function sumArray (arr){
+                return arr.reduce((total, num) => total + num, 0);
+            }
+
+            console.log(sumArray(array));
+        </script>
+    </body>
+</html>

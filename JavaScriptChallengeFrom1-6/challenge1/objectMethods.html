@@ -1,0 +1,20 @@
+<html lang="en">
+    <head>
+        <title> Object Methods </title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1> Object Methods </h1>
+        <script>
+            const book = {
+                title: "javaScript",
+                author: "Ahmad",
+                pages: 300,
+                description: function() {
+                    console.log(`${this.title} by ${this.author}, ${this.pages} pages.`);
+    }
+            };
+            book.description();
+        </script>
+    </body>
+</html>

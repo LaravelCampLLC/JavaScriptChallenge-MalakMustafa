@@ -1,0 +1,21 @@
+<html lang="en">
+    <head>
+        <title> Display User Data Using JSON </title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1> Display User Data Using JSON </h1>
+        <script>
+            const info = `{
+                "name": "Ali",
+                "age": 22,
+                "email": "ali@gmail.com"
+            }`
+
+            const obj = JSON.parse(info);
+            console.log(obj.name);
+            console.log(obj.age);
+            console.log(obj.email);
+        </script>
+    </body>
+</html>
